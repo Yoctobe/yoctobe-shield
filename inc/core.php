@@ -52,6 +52,41 @@ function ysh_on() {
 	return '' !== $f && hash_equals( $f, (string) get_option( 'ysh_armed', '' ) );
 }
 
+/* ---------- Page caches ---------- */
+
+/**
+ * A cached page was built either with the script or without it. So the page caches are emptied whenever protection
+ * switches on or off, its settings change, or the plugin is updated: a visitor on a stale page without the script
+ * would never get a pass.
+ */
+function ysh_purge() {
+	do_action( 'litespeed_purge_all' ); // LiteSpeed Cache
+	do_action( 'wpfc_clear_all_cache', false ); // WP Fastest Cache
+	if ( function_exists( 'wp_cache_clear_cache' ) ) { // WP Super Cache
+		wp_cache_clear_cache();
+	}
+	if ( function_exists( 'rocket_clean_domain' ) ) { // WP Rocket
+		rocket_clean_domain();
+	}
+	if ( function_exists( 'w3tc_flush_all' ) ) { // W3 Total Cache
+		w3tc_flush_all();
+	}
+	do_action( 'ysh_purge' );
+}
+
+foreach ( array( 'ysh_armed', 'ysh_settings' ) as $ysh_option ) {
+	add_action( 'add_option_' . $ysh_option, 'ysh_purge', 10, 0 );
+	add_action( 'update_option_' . $ysh_option, 'ysh_purge', 10, 0 );
+	add_action( 'delete_option_' . $ysh_option, 'ysh_purge', 10, 0 );
+}
+
+add_action( 'init', function () {
+	if ( YSH_VER !== get_option( 'ysh_version' ) ) {
+		update_option( 'ysh_version', YSH_VER, true );
+		ysh_purge();
+	}
+}, 20 );
+
 /* ---------- The pass ---------- */
 
 /** A pass is "expiry.id.signature". The signature ties it to this site and to the browser that earned it. */
