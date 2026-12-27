@@ -3,7 +3,7 @@
  * Plugin Name:       Yoctobe Shield
  * Plugin URI:        https://github.com/yoctobe/yoctobe-shield
  * Description:       Stops bots and spam with Cloudflare Turnstile. A visitor is checked once, in the background, and gets a pass; login, comments, forms and checkout refuse anything that arrives without one. Nothing to set up per form, and pages stay cacheable.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.1
  * Requires PHP:      7.4
  * Author:            Yoctobe
@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 if ( defined( 'YSH_VER' ) ) {
 	return;
 }
-define( 'YSH_VER', '1.0.0' );
+define( 'YSH_VER', '1.0.1' );
 define( 'YSH_FILE', __FILE__ );
 define( 'YSH_DIR', plugin_dir_path( __FILE__ ) );
 define( 'YSH_URL', plugin_dir_url( __FILE__ ) );

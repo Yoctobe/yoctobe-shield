@@ -131,7 +131,7 @@ function ysh_rules() {
 	$r = array( 'ajax' => array(), 'post' => array(), 'rest' => array() );
 	if ( ysh_get( 'forms' ) ) {
 		$r['ajax'] = array(
-			'nf_ajax_submit'                      => array( 'errors' => array( 'form' => array( 'ysh' => '%s' ) ) ), // Ninja Forms
+			'nf_ajax_submit'                      => array( 'data' => array(), 'errors' => array( 'form' => array( 'ysh' => '%s' ) ), 'debug' => array() ), // Ninja Forms
 			'send_sc_form'                        => array( 'error' => '%s' ), // ThemeREX Addons
 			'wpforms_submit'                      => array( 'success' => false, 'data' => array( 'errors' => array( 'general' => array( 'footer' => '%s' ) ) ) ),
 			'elementor_pro_forms_send_form'       => '',
